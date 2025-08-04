@@ -1,32 +1,41 @@
-document.addEventListener('DOMContentLoaded', function() {
-  // chart initialization code here
-    const ctx = document.getElementById("mission-chart").getContext("2d");
-    new Chart(ctx, {
-      type: "bar",
-      data: {
-        labels: ["2023", "2024", "2025"],
-        datasets: [
-          {
-            label: "CO₂-Einsparung (Tonnen)",
-            data: [500, 800, 1200],
-            backgroundColor: ["#07A119", "#07A119", "#07A119"],
-            borderColor: ["#058614", "#058614", "#058614"],
-            borderWidth: 1,
-          },
-        ],
+
+document.addEventListener('DOMContentLoaded', () => {
+  const ctx = document.getElementById('emissions-chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+      datasets: [{
+        label: 'CO₂ Emissions (kg per capita)',
+        data: [500, 480, 450, 420, 390, 360, 330, 300],
+        borderColor: '#34D399',
+        backgroundColor: 'rgba(52, 211, 153, 0.2)',
+        fill: true,
+        tension: 0.4,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: true, position: 'top', labels: { color: '#fff' } },
+        title: {
+          display: true,
+          text: 'Reduction in Carbon Emissions Over Time',
+          color: '#fff',
+          font: { size: 18 }
+        }
       },
-      options: {
-        animation: { duration: 2000, easing: "easeOutBounce" },
-        scales: {
-          y: {
-            beginAtZero: true,
-            title: { display: true, text: "CO₂-Einsparung (t)" },
-          },
-          x: { title: { display: true, text: "Jahr" } },
-        },
-        plugins: { legend: { display: false } },
-      },
-    });
+      scales: {
+        x: { ticks: { color: '#fff' } },
+        y: {
+          beginAtZero: false,
+          ticks: { color: '#fff' },
+          title: { display: true, text: 'CO₂ Emissions (kg)', color: '#fff' }
+        }
+      }
+    }
+  });
+});
 
     
-});
+
