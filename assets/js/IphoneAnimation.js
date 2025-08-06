@@ -64,19 +64,22 @@ document.addEventListener("DOMContentLoaded", () => {
   // Resize canvas while maintaining aspect ratio
   function resizeCanvas() {
     const aspectRatio = 1458 / 820;
-    const windowAspectRatio = window.innerWidth / window.innerHeight;
+    const container = document.getElementById("iphone-wrapper");
+    const containerWidth = container.clientWidth;
+    const containerHeight = window.innerHeight;
 
-    if (windowAspectRatio > aspectRatio) {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerWidth / aspectRatio;
+    if (containerWidth / containerHeight > aspectRatio) {
+      canvas.height = containerHeight;
+      canvas.width = containerHeight * aspectRatio;
     } else {
-      canvas.height = window.innerHeight;
-      canvas.width = window.innerHeight * aspectRatio;
+      canvas.width = containerWidth;
+      canvas.height = containerWidth / aspectRatio;
     }
-    preloadImages(0, totalFrames - 1);
-    ScrollTrigger.refresh(); // Recalculate trigger positions
+
+    ScrollTrigger.refresh();
   }
   window.addEventListener('resize', resizeCanvas);
+  resizeCanvas(); // Call on load+
 
   // Animate after images loaded
 preloadImages().then(() => {
@@ -88,8 +91,11 @@ preloadImages().then(() => {
     ease: "none",
     scrollTrigger: {
       trigger: "#features",
-      start: "top top",
-      end: "+=" + (totalFrames * 8), // More frames = longer scroll
+            start: "top top",
+      end: () => {
+        const isMobile = window.innerWidth < 640;
+        return isMobile ? "+=" + (totalFrames * 6) : "+=" + (totalFrames * 8);
+      },
       scrub: 0.5,
       pin: true,
     },
