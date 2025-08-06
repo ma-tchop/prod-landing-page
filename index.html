@@ -11,6 +11,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/feature.css" />
+    <link rel="stylesheet" href="assets/css/hero.css" />
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
@@ -21,6 +24,7 @@
     <script src="assets/js/cookies.js"></script>
     <script src="assets/js/newsletter.js"></script>
     <script src="assets/js/mobile-view.js"></script>
+    <script src="assets/js/IphoneAnimation.js"></script>
   
   </head>
   <body class="bg-white font-sans antialiased overflow-x-hidden">
@@ -110,7 +114,6 @@
     </div>
 
     <!-- Header / Navigation -->
-    <section>
       <header
         class="bg-gray-900 bg-opacity-90 backdrop-blur-md fixed w-full z-50 transition-all duration-300"
       >
@@ -199,30 +202,29 @@
           </nav>
         </div>
       </header>
-    </section>
 
-<section class="hero min-h-screen flex items-center justify-center relative overflow-hidden">
-  <img src="assets/img/h5.jpg" alt="Hero Background" class="absolute inset-0 object-cover w-full h-full">
-  <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
-  <div class="grid gap-4 relative z-10 hero-content-container">
-    <div class="container mx-auto px-4 text-center relative z-10 place-content-center grid-area: header hero-content">
-      <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6 animate-fade-in">
-        Revolutioniere deinen Einkauf mit Ma Tchop
-      </h1>
-      <p class="text-lg sm:text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto">
-        Dein KI-gestützter Begleiter für nachhaltiges Einkaufen, gesunde Ernährung und CO₂-Reduktion.
-      </p>
-      <!-- Circular Border-Only Button and Extended Scroll Indicator Line -->
-      <div class="flex flex-col items-center mb-8 relative">
-        <a href="#tansition" class="flex items-center justify-center w-16 h-16 border-2 border-green-400 text-white font-semibold rounded-full hover:border-green-500 transition duration-300 mb-2 z-20" onclick="event.preventDefault(); var nachhaltigkeit = document.querySelector('#nachhaltigkeit'); window.scrollTo({ top: nachhaltigkeit.offsetTop - 100, behavior: 'smooth' });">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+      <section class="hero">
+        <img src="assets/img/h5.jpg" alt="Hero Background" class="hero-bg">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content-container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              Revolutioniere deinen Einkauf mit Ma Tchop
+            </h1>
+            <p class="hero-subtitle">
+              Dein KI-gestützter Begleiter für nachhaltiges Einkaufen, gesunde Ernährung und CO₂-Reduktion.
+            </p>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <a href="#transition" class="scroll-button" onclick="event.preventDefault(); var nachhaltigkeit = document.querySelector('#nachhaltigkeit'); window.scrollTo({ top: nachhaltigkeit.offsetTop - 100, behavior: 'smooth' });">
+            <svg class="scroll-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
 
         <!-- Transition Section -->
     <div id ="transition" class="relative bg-gradient-to-b from-black to-green-900 py-8 overflow-hidden">
@@ -295,114 +297,87 @@
       </div>
   </section>
 
-  <section id="features" class="relative py-20 bg-gradient-to-b from-gray-50 to-gray-200 overflow-hidden">
-    <div class="absolute inset-0 z-0">
-      <div class="parallax-bg h-full w-full bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-20"></div>
-    </div>
-    <div class="container mx-auto px-6 relative z-10">
-      <!-- Heading -->
-      <div class="text-center mb-16">
-        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
-          Warum Ma Tchop die Zukunft ist
+           <!-- Transition Section -->
+      <div id ="transition" class="relative bg-gradient-to-b from-black to-gray-100 py-8 overflow-hidden">
+        <!-- Wave Divider -->
+        <svg class="absolute top-0 w-full h-12 text-black" preserveAspectRatio="none" viewBox="0 0 1440 54">
+          <path
+            fill="currentColor"
+            d="M0,22L48,26.7C96,31,192,40,288,42.3C384,44,480,40,576,33.3C672,27,768,18,864,13.3C960,9,1056,9,1152,14.7C1248,20,1344,31,1392,36.7L1440,42L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"
+          ></path>
+        </svg>
+        <!-- Optional Decorative Element -->
+        <div class="container mx-auto px-4 text-center">
+          <div class="flex justify-center items-center space-x-4">
+            <i class="fas fa-leaf text-green-400 text-2xl animate-pulse"></i>
+
+            <i class="fas fa-leaf text-green-400 text-2xl animate-pulse"></i>
+          </div>
+        </div>
+        <!-- Bottom Wave Divider -->
+        <svg class="absolute bottom-0 w-full h-12 text-gray-100" preserveAspectRatio="none" viewBox="0 0 1440 54">
+          <path
+            fill="currentColor"
+            d="M0,22L48,26.7C96,31,192,40,288,42.3C384,44,480,40,576,33.3C672,27,768,18,864,13.3C960,9,1056,9,1152,14.7C1248,20,1344,31,1392,36.7L1440,42L1440,54L1392,54C1344,54,1248,54,1152,54C1056,54,960,54,864,54C768,54,672,54,576,54C480,54,384,54,288,54C192,54,96,54,48,54L0,54Z"
+          ></path>
+        </svg>
+      </div>
+
+      <section id="features" class="py-16 bg-gray-100 text-white" style="height: 900px; overflow: hidden;">
+        <h2 class="h2-text">
+          Features von Ma Tchop
         </h2>
-        <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
-          Entdecken Sie innovative Funktionen, die Nachhaltigkeit und Effizienz in Ihren Alltag bringen.
-        </p>
-      </div>
+        <div class="feature-container">
+            
+            <!-- Feature Cards -->
+            <div id="card-container" >
+              <div class="feature-card active">
+                <h3>360° AI-Bestandsmanager</h3>
+                <p>Verabschiede dich von abgelaufenen Lebensmitteln. Ma Tchop überwacht deine Vorräte automatisch.</p>
+              </div>
 
-      <!-- Feature Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="feature-card relative bg-white p-8 rounded-xl shadow-xl transition-all duration-500 group">
-          <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-500 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-xl"></div>
-          <img src="img/feature-inventory.png" alt="Inventory Manager" class="h-20 w-20 object-cover rounded-lg mb-6 mx-auto" />
-          <h3 class="text-2xl font-bold text-gray-900 text-center mb-4">360° AI-Bestandsmanager</h3>
-          <p class="text-gray-600 text-center leading-relaxed">
-            Verabschiede dich von abgelaufenen Lebensmitteln. Ma Tchop überwacht deine Vorräte automatisch.
-          </p>
-        </div>
-        <div class="feature-card relative bg-white p-8 rounded-xl shadow-xl transition-all duration-500 group">
-          <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-500 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-xl"></div>
-          <img src="img/feature-order.png" alt="Automatic Ordering" class="h-20 w-20 object-cover rounded-lg mb-6 mx-auto" />
-          <h3 class="text-2xl font-bold text-gray-900 text-center mb-4">Automatisches Bestellen</h3>
-          <p class="text-gray-600 text-center leading-relaxed">
-            KI erkennt knappe Produkte und bestellt mit einem Klick über lokale Lieferdienste.
-          </p>
-        </div>
-        <div class="feature-card relative bg-white p-8 rounded-xl shadow-xl transition-all duration-500 group">
-          <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-500 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-xl"></div>
-          <img src="img/feature-nutrition.png" alt="Nutrition Analysis" class="h-20 w-20 object-cover rounded-lg mb-6 mx-auto" />
-          <h3 class="text-2xl font-bold text-gray-900 text-center mb-4">Persönliche Ernährungsanalyse</h3>
-          <p class="text-gray-600 text-center leading-relaxed">
-            Ma Tchop schlägt Rezepte passend zu deinen Zielen und Vorräten vor.
-          </p>
-        </div>
-        <div class="feature-card relative bg-white p-8 rounded-xl shadow-xl transition-all duration-500 group">
-          <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-500 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-xl"></div>
-          <img src="img/feature-co2.png" alt="CO2 Tracking" class="h-20 w-20 object-cover rounded-lg mb-6 mx-auto" />
-          <h3 class="text-2xl font-bold text-gray-900 text-center mb-4">CO₂-Footprint-Tracking</h3>
-          <p class="text-gray-600 text-center leading-relaxed">
-            Jeder Einkauf wird auf Klima-Impact geprüft, um CO₂ zu sparen.
-          </p>
-        </div>
-        <div class="feature-card relative bg-white p-8 rounded-xl shadow-xl transition-all duration-500 group">
-          <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-500 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-xl"></div>
-          <img src="img/feature-sharing.png" alt="Sharing Function" class="h-20 w-20 object-cover rounded-lg mb-6 mx-auto" />
-          <h3 class="text-2xl font-bold text-gray-900 text-center mb-4">Spenden- & Sharing-Funktion</h3>
-          <p class="text-gray-600 text-center leading-relaxed">
-            Teile überschüssige Lebensmittel mit Foodbanks oder Nachbarn.
-          </p>
-        </div>
-        <div class="feature-card relative bg-white p-8 rounded-xl shadow-xl transition-all duration-500 group">
-          <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-500 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-xl"></div>
-          <img src="img/feature-market.png" alt="Local Market" class="h-20 w-20 object-cover rounded-lg mb-6 mx-auto" />
-          <h3 class="text-2xl font-bold text-gray-900 text-center mb-4">Regionale Bauern-Marktplatz</h3>
-          <p class="text-gray-600 text-center leading-relaxed">
-            Kaufe frische Produkte direkt vom Hof in deiner Nähe.
-          </p>
-        </div>
-        <div class="feature-card relative bg-white p-8 rounded-xl shadow-xl transition-all duration-500 group">
-          <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-500 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-xl"></div>
-          <img src="img/feature-community.png" alt="Community" class="h-20 w-20 object-cover rounded-lg mb-6 mx-auto" />
-          <h3 class="text-2xl font-bold text-gray-900 text-center mb-4">Gamification & Community</h3>
-          <p class="text-gray-600 text-center leading-relaxed">
-            Erfülle Challenges, sammle Punkte und tausche dich aus.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+              <div class="feature-card">
+                <h3>Automatisches Bestellen</h3>
+                <p>KI erkennt knappe Produkte und bestellt mit einem Klick über lokale Lieferdienste.</p>
+              </div>
 
+              <div class="feature-card">
+                <h3>Persönliche Ernährungsanalyse</h3>
+                <p>Ma Tchop schlägt Rezepte passend zu deinen Zielen und Vorräten vor.</p>
+              </div>
 
+              <div class="feature-card">
+                <h3>CO₂-Footprint-Tracking</h3>
+                <p>Jeder Einkauf wird auf Klima-Impact geprüft, um CO₂ zu sparen.</p>
+              </div>
 
-  <section id="demo" class="bg-white py-16 relative overflow-hidden" style="height: 100vh;">
-    <div class="container mx-auto px-4 h-full flex flex-col justify-center items-center">
-      <h2 class="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-12 z-10">
-        Entdecke Ma Tchop in Aktion
-      </h2>
-      <div id="demo-cards-wrapper" class="relative w-full max-w-xl h-96 mx-auto">
-        <div class="demo-card absolute inset-0 bg-gray-100 p-6 rounded-lg shadow-md flex flex-col items-center justify-center opacity-100 transition-opacity duration-700" data-index="0">
-          <img src="assets/img/screenshot1.jpg" alt="Dashboard" class="w-full h-64 object-cover rounded mb-4" />
-          <p class="text-gray-600 text-center">Interaktives Dashboard für deine Vorräte.</p>
+              <div class="feature-card">
+                <h3>Spenden- & Sharing-Funktion</h3>
+                <p>Teile überschüssige Lebensmittel mit Foodbanks oder Nachbarn.</p>
+              </div>
+
+              <div class="feature-card">
+                <h3>Regionale Bauern-Marktplatz</h3>
+                <p>Kaufe frische Produkte direkt vom Hof in deiner Nähe.</p>
+              </div>
+
+              <div class="feature-card">
+                <h3>Gamification & Community</h3>
+                <p>Erfülle Challenges, sammle Punkte und tausche dich aus.</p>
+              </div>
+            </div>
+
+            <!-- iPhone Animation -->
+            <div id="iphone-wrapper">
+              <canvas id="iphone-canvas"></canvas>
+            </div>
+          </div>
         </div>
-        <div class="demo-card absolute inset-0 bg-gray-100 p-6 rounded-lg shadow-md flex flex-col items-center justify-center opacity-0 transition-opacity duration-700" data-index="1">
-          <img src="assets/img/screenshot2.jpg" alt="Rezeptvorschläge" class="w-full h-64 object-cover rounded mb-4" />
-          <p class="text-gray-600 text-center">Personalisierte Rezepte für deine Ziele.</p>
-        </div>
-        <div class="demo-card absolute inset-0 bg-gray-100 p-6 rounded-lg shadow-md flex flex-col items-center justify-center opacity-0 transition-opacity duration-700" data-index="2">
-          <img src="assets/img/screenshot3.jpg" alt="CO2 Tracking" class="w-full h-64 object-cover rounded mb-4" />
-          <p class="text-gray-600 text-center">Verfolge deinen CO₂-Fußabdruck in Echtzeit.</p>
-        </div>
-      </div>
-      <!-- <div class="mt-8 flex justify-center space-x-2 z-10">
-        <button class="w-3 h-3 rounded-full bg-gray-300" data-dot="0"></button>
-        <button class="w-3 h-3 rounded-full bg-gray-300" data-dot="1"></button>
-        <button class="w-3 h-3 rounded-full bg-gray-300" data-dot="2"></button>
-      </div> -->
-    </div>
-  </section>
+
+      </section>
 
     <!-- Testimonials Section with Avatars -->
-    <section id="testimonials" class="py-16 bg-gray-100">
+    <!-- <section id="testimonials" class="py-16 bg-gray-100">
       <div class="container mx-auto px-4">
         <h2
           class="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-12"
@@ -444,7 +419,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <!-- Newsletter Section -->
     <section id="newsletter" class="py-16 bg-white">
@@ -582,66 +557,6 @@
         </div>
       </div>
     </footer>
-
-    <script>
-    // filepath: e:\Nextcloud_Documents\_Entwicklung\MaTchop\landing-page\index.html
-    // ...existing code...
-    document.addEventListener("DOMContentLoaded", () => {
-      // ...existing code...
-
-      // --- DEMO SECTION PIN & SCROLL EFFECT ---
-      if (window.gsap && window.ScrollTrigger) {
-        const cards = gsap.utils.toArray("#demo .demo-card");
-        gsap.set(cards, { opacity: 0, zIndex: 1 });
-        gsap.set(cards[0], { opacity: 1, zIndex: 2 });
-
-        let tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: "#demo",
-            start: "top top",
-            end: "+=" + (cards.length * 100) + "%",
-            scrub: true,
-            pin: true,
-            anticipatePin: 1,
-          }
-        });
-
-        cards.forEach((card, i) => {
-          if (i > 0) {
-            tl.to(cards[i - 1], { opacity: 0, zIndex: 1, duration: 0.3 }, "+=0.7")
-              .to(card, { opacity: 1, zIndex: 2, duration: 0.3 }, "<");
-          }
-        });
-
-        // Dots navigation (optional: sync with GSAP)
-        const dots = document.querySelectorAll("#demo [data-dot]");
-        function updateDots(idx) {
-          dots.forEach((dot, i) => {
-            dot.classList.toggle("bg-primary-green", i === idx);
-            dot.classList.toggle("bg-gray-300", i !== idx);
-          });
-        }
-        updateDots(0);
-
-        tl.eventCallback("onUpdate", () => {
-          const progress = tl.progress();
-          const idx = Math.round(progress * (cards.length - 1));
-          updateDots(idx);
-        });
-
-        dots.forEach((dot, i) => {
-          dot.addEventListener("click", () => {
-            const st = ScrollTrigger.getById("demo-pin");
-            if (st) {
-              const total = cards.length - 1;
-              const scrollTo = st.start + (st.end - st.start) * (i / total);
-              gsap.to(window, { scrollTo: scrollTo, duration: 0.7 });
-            }
-          });
-        });
-      }
-    });
-    </script>
 
   </body>
 </html>
