@@ -1,374 +1,928 @@
 <!DOCTYPE html>
 <html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="MaTchop – Dein KI-gestützter Assistent für den Kühlschrank. Einkäufe planen, Rezepte finden, Geld sparen und Lebensmittelverschwendung reduzieren."
+    />
+    <title>MaTchop</title>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+  <body>
+    <!-- Header / Navigation -->
+    <header>
+      <div class="container">
+        <div class="nav" aria-label="Hauptnavigation">
+          <a class="logo" href="#top" aria-label="MaTchop Startseite">
+            <span class="mark" aria-hidden="true"></span>
+            <span>MaTchop</span>
+          </a>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>
-    Ma Tchop – Dein AI-Agent für nachhaltiges Einkaufen & gesunde Ernährung
-  </title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/styles.css" />
-  <link rel="stylesheet" href="assets/css/feature-v1.css" />
-  <link rel="stylesheet" href="assets/css/hero.css" />
-  <link rel="stylesheet" href="assets/css/partners.css" />
-  <link rel="stylesheet" href="assets/css/mission.css" />
+          <nav class="menu" aria-label="Menü">
+            <a href="#features">Features</a>
+            <a href="#partner">Für Partner (B2B)</a>
+            <a href="#about">Über Uns</a>
+            <a href="#blog">Blog</a>
+            <a
+              class="btn primary"
+              href="#"
+              data-action="download"
+              style="padding: 10px 12px"
+              >App kostenlos laden</a
+            >
+          </nav>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
-
-  <!-- local js Files -->
-  <script src="/assets/js/charts.js"></script>
-  <script src="assets/js/animation.js"></script>
-  <script src="assets/js/cookies.js"></script>
-  <script src="assets/js/newsletter.js"></script>
-  <script src="assets/js/mobile-view.js"></script>
-  <script src="assets/js/IphoneAnimation.js"></script>
-
-</head>
-
-<body class="bg-white font-sans antialiased overflow-x-hidden">
-  <!-- Cookie Consent Popup -->
-<div id="cookie-banner"
-  class="fixed bottom-0 left-0 right-0 bg-gray-900 bg-opacity-95 text-white p-4 sm:p-6 z-50 hidden">
-  <div class="container mx-auto max-w-2xl">
-    <h2 class="text-lg sm:text-xl font-semibold mb-4">
-      Wir verwenden Cookies
-    </h2>
-    <p class="text-sm sm:text-base mb-4">
-      Wir nutzen Cookies, um deine Erfahrung auf unserer Website zu verbessern. Einige sind notwendig für die
-      Funktionalität, andere helfen uns, Inhalte zu personalisieren und die Nutzung zu analysieren. Mehr erfährst du in
-      unserer
-      <a href="datenschutz.html" class="underline text-primary-green hover:text-green-700">Datenschutzerklärung</a>.
-    </p>
-
-    <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0 sm:space-x-4">
-      <button id="cookie-settings"
-        class="bg-gray-700 text-white px-4 py-2 rounded-full text-sm hover:bg-gray-600 transition">
-        Einstellungen
-      </button>
-
-      <!-- IDs updated to match your JS -->
-      <div class="flex items-center space-x-3">
-        <button id="cc-reject"
-          class="bg-gray-700 text-white px-4 py-2 rounded-full text-sm hover:bg-gray-600 transition">
-          Nur notwendige
-        </button>
-        <button id="cc-accept"
-          class="bg-primary-green text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-green-700 transition">
-          Alle akzeptieren
-        </button>
-      </div>
-    </div>
-
-    <!-- Optional settings modal (not used by your current JS, but kept intact) -->
-    <div id="cookie-settings-modal" class="hidden mt-4">
-      <div class="bg-white text-gray-900 p-4 rounded-lg">
-        <h3 class="text-lg font-semibold mb-4">Cookie-Einstellungen</h3>
-        <div class="space-y-4">
-          <div>
-            <label class="flex items-center space-x-2">
-              <input type="checkbox" checked disabled class="text-primary-green focus:ring-primary-green" />
-              <span class="text-sm">Notwendige Cookies (immer aktiv)</span>
-            </label>
-          </div>
-          <div>
-            <label class="flex items-center space-x-2">
-              <input type="checkbox" id="analytics-cookies" class="text-primary-green focus:ring-primary-green" />
-              <span class="text-sm">Analyse-Cookies</span>
-            </label>
-          </div>
-          <div>
-            <label class="flex items-center space-x-2">
-              <input type="checkbox" id="marketing-cookies" class="text-primary-green focus:ring-primary-green" />
-              <span class="text-sm">Marketing-Cookies</span>
-            </label>
+          <div class="cta">
+            <button
+              class="btn burger"
+              id="burger"
+              aria-expanded="false"
+              aria-controls="mobile-panel"
+              title="Menü öffnen"
+            >
+              <span aria-hidden="true">☰</span>
+              <span style="font-weight: 700">Menü</span>
+            </button>
+            <a class="btn primary" href="#" data-action="partner"
+              >Partner Werden</a
+            >
           </div>
         </div>
-        <div class="flex justify-end mt-4">
-          <button id="cookie-save"
-            class="bg-primary-green text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-green-700 transition">
-            Speichern
+
+        <div
+          class="mobile-panel"
+          id="mobile-panel"
+          role="navigation"
+          aria-label="Mobiles Menü"
+        >
+          <a href="#features">Features</a>
+          <a href="#partner">Für Partner (B2B)</a>
+          <a href="#about">Über Uns</a>
+          <a href="#blog">Blog</a>
+          <a
+            href="#"
+            data-action="download"
+            class="btn primary"
+            style="display: inline-flex; margin-top: 10px"
+            >App kostenlos laden</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-card">
+              <h1>
+                Smart haushalten. Lokal vernetzen. Gemeinsam Lebensmittel
+                retten.
+              </h1>
+              <p>
+                Wir helfen Dir, Einkäufe zu planen, Rezepte zu finden und bares
+                Geld zu sparen – bevor Lebensmittel im Müll landen.
+              </p>
+              <div class="hero-actions" id="download">
+                <a class="btn primary" href="#" data-action="download"
+                  >Kostenlos App herunterladen</a
+                >
+                <a class="btn secondary" href="#" data-action="partner"
+                  >Partner werden</a
+                >
+              </div>
+              <div class="divider"></div>
+
+              <!-- Hero 
+              <p style="font-size: 13px; margin: 0">
+                Hinweis: Download-Button ist ein Platzhalter – verlinke hier App
+                Store / Google Play.
+              </p>
+              Section -->
+            </div>
+
+            <aside class="statgrid" aria-label="Kurzvorteile">
+              <div class="stat">
+                <b>Weniger Stress</b>
+                <span
+                  >„Was koche ich heute?“ wird zur klaren, schnellen
+                  Entscheidung.</span
+                >
+              </div>
+              <div class="stat">
+                <b>Weniger Verschwendung</b>
+                <span
+                  >Produkte rechtzeitig nutzen – statt vergessen und
+                  wegwerfen.</span
+                >
+              </div>
+              <div class="stat">
+                <b>Mehr Ersparnis</b>
+                <span
+                  >Nur kaufen, was wirklich gebraucht wird – messbar im
+                  Alltag.</span
+                >
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Problem -->
+      <section id="problem">
+        <div class="container">
+          <span class="eyebrow">Warum MaTchop?</span>
+          <h2>Kennst Du das? Voller Kühlschrank, aber kein Plan?</h2>
+          <p>
+            In vielen Haushalten fehlt oft der Plan fürs Kochen – am Ende landen
+            Joghurt, Gemüse oder Brot im Müll.
+          </p>
+
+          <div class="grid3" style="margin-top: 16px">
+            <div class="card">
+              <h3>Verschwendung</h3>
+              <p>
+                Millionen Tonnen vermeidbarer Lebensmittelabfälle entstehen
+                jährlich in Privathaushalten.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Kosten</h3>
+              <p>Das kostet jeden Haushalt mehrere Hundert Euro pro Jahr.</p>
+            </div>
+            <div class="card">
+              <h3>Stress</h3>
+              <p>Die tägliche Frage „Was koche ich heute?“ belastet unnötig.</p>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top: 18px">
+            <b style="display: block; font-size: 15px; margin-bottom: 6px"
+              >Unser Ansatz</b
+            >
+            <p style="margin: 0">
+              MaTchop bekämpft Lebensmittelverschwendung nicht nur reaktiv,
+              sondern an der Wurzel: bei der Planung und dem Einkauf.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it Works -->
+      <section id="features">
+        <div class="container">
+          <span class="eyebrow">So funktioniert's</span>
+          <h2>Dein digitaler Vorrats-Manager</h2>
+
+          <div class="steps" style="margin-top: 16px">
+            <div class="step">
+              <div class="badge">1</div>
+              <h3>Smartes Erfassen</h3>
+              <p>
+                Vergiss manuelles Abtippen. Erfasse Deine Einkäufe per
+                Barcode-Scan, Kassenzettel-Import oder direkt über
+                Schnittstellen zu Supermarkt-Apps.
+              </p>
+            </div>
+            <div class="step">
+              <div class="badge">2</div>
+              <h3>KI-Planung &amp; Rezepte</h3>
+              <p>
+                Unsere KI lernt Dein Konsumverhalten. Sie berechnet
+                Haltbarkeitsdaten und erinnert Dich rechtzeitig, wann Produkte
+                aufgebraucht sein sollten – inklusive passender Rezeptvorschläge
+                für das, was da ist.
+              </p>
+            </div>
+            <div class="step">
+              <div class="badge">3</div>
+              <h3>Teilen &amp; Handeln</h3>
+              <p>
+                Du hast zu viel gekocht? Über unseren Community-Marktplatz
+                kannst Du Überschüsse tauschen, verschenken oder
+                "Smart-Verkaufen".
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits -->
+      <section id="benefits">
+        <div class="container">
+          <span class="eyebrow">Deine Vorteile</span>
+          <h2>Gut für Dich. Gut für alle.</h2>
+
+          <div class="grid3" style="margin-top: 16px">
+            <div class="card">
+              <h3>Für Deinen Geldbeutel</h3>
+              <p>
+                Spüre eine messbare finanzielle Entlastung. Unsere Nutzer sparen
+                bares Geld, indem sie nur das kaufen, was sie wirklich brauchen.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Für Deinen Alltag</h3>
+              <p>
+                Erhalte einen klaren Überblick über Deine Vorräte. Ideal für
+                WGs, Studierende und Familien, die den Überblick behalten
+                wollen.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Für Unser Klima</h3>
+              <p>
+                Unser Ziel ist es, private Lebensmittelabfälle um bis zu 70 % zu
+                reduzieren. Jeder Schritt zählt für CO₂-Einsparung und
+                Ressourcenschutz.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top: 18px">
+            <div class="split">
+              <div>
+                <b style="display: block; font-size: 15px; margin-bottom: 6px"
+                  >Ready für weniger Abfall und mehr Überblick?</b
+                >
+                <p style="margin: 0">
+                  Starte mit MaTchop – und mach Deinen Kühlschrank zum smarten
+                  Partner.
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  justify-content: flex-end;
+                  flex-wrap: wrap;
+                "
+              >
+                <a class="btn primary" href="#" data-action="download"
+                  >Kostenlos App herunterladen</a
+                >
+                <a class="btn secondary" href="#" data-action="partner"
+                  >Partner werden</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- B2B Section -->
+      <section id="partner">
+        <div class="container">
+          <span class="eyebrow">Gastronomie &amp; Handel</span>
+          <h2>Partner werden: Bäckereien, Restaurants &amp; Kantinen</h2>
+          <p>
+            Nutzen Sie MaTchop, um Ihre Restbestände als „Happy Hour für
+            Lebensmittel“ anzubieten und neue Kunden in der Nachbarschaft zu
+            gewinnen.
+          </p>
+
+          <div class="grid3" style="margin-top: 16px">
+            <div class="card">
+              <h3>Abschriften senken</h3>
+              <p>
+                Reduzieren Sie Überproduktion Schritt für Schritt durch unser
+                Analyse-Modul.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Sichtbarkeit</h3>
+              <p>Stärken Sie Ihr Nachhaltigkeitsprofil.</p>
+            </div>
+            <div class="card">
+              <h3>Provision</h3>
+              <p>Faires Modell für Last-Minute-Angebote.</p>
+            </div>
+          </div>
+
+          <div
+            style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap"
+          >
+            <a class="btn primary" href="#" data-action="partner"
+              >Jetzt Partner-Profil anlegen</a
+            >
+            <a class="btn" href="#" data-action="contact">Kontakt aufnehmen</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us -->
+      <section id="about">
+        <div class="container">
+          <span class="eyebrow">Über Uns</span>
+          <h2>Unsere Vision &amp; Das Team</h2>
+          <p>
+            Mit MaTchop wollen wir eine interaktive Umgebung schaffen, in der
+            sich Menschen rund um Lebensmittel vernetzen können. Die App soll
+            das Bewusstsein für die Herkunft von Lebensmitteln fördern, sie
+            unterstützt die Vernetzung der lokalen Community durch
+            Nahrungsmittel so Lebensmittelverschwendung zu reduzieren. Durch den
+            Einsatz eines KI basierten Managementtool, machen wir diese Lösungen
+            effizient und für alle einfach zugänglich
+          </p>
+
+          <div class="callout" style="margin-top: 18px">
+            <b style="display: block; font-size: 15px; margin-bottom: 8px"
+              >Wer wir sind</b
+            >
+            <div class="team">
+              <div class="person">
+                <b>Nchotie Cliford Ndonwie</b>
+                <span>Growth und Marketing.</span>
+              </div>
+              <div class="person">
+                <b>Janek Mannel</b>
+                <span>Technische Leitung &amp; KI.</span>
+              </div>
+              <div class="person">
+                <b>Jean Celestin Yombe</b>
+                <span>Technische Leitung &amp; KI.</span>
+              </div>
+              <div class="person">
+                <b>Maurice Wolf</b>
+                <span>Growth und Marketing.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog (placeholder)
+      <section id="blog">
+        <div class="container">
+          <span class="eyebrow">Blog</span>
+          <h2>Neuigkeiten &amp; Tipps</h2>
+          <p>
+            Platzhalter für Blog-Beiträge (z. B. Meal-Prep, Haltbarkeit,
+            Rezeptideen, lokale Partner-Stories).
+          </p>
+
+          <div class="grid3" style="margin-top: 16px">
+            <div class="card">
+              <h3>Beitrag #1</h3>
+              <p>Kurzer Teasertext…</p>
+            </div>
+            <div class="card">
+              <h3>Beitrag #2</h3>
+              <p>Kurzer Teasertext…</p>
+            </div>
+            <div class="card">
+              <h3>Beitrag #3</h3>
+              <p>Kurzer Teasertext…</p>
+            </div>
+          </div>
+        </div>
+      </section>
+       -->
+      <!-- Contact anchor -->
+      <section id="contact" style="padding-top: 0">
+        <div class="container">
+          <div class="callout">
+            <div class="split">
+              <div>
+                <b style="display: block; font-size: 15px; margin-bottom: 6px"
+                  >Kontakt</b
+                >
+                <p style="margin: 0">
+                  E-Mail:
+                  <a
+                    href="mailto:hello.matchop@gmail.com"
+                    style="text-decoration: underline"
+                    >hello.matchop@gmail.com</a
+                  ><br />
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  justify-content: flex-end;
+                  flex-wrap: wrap;
+                "
+              >
+                <a class="btn primary" href="#" data-action="download"
+                  >Kostenlos App herunterladen</a
+                >
+                <a class="btn secondary" href="#" data-action="partner"
+                  >Partner werden</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="logo" style="margin-bottom: 8px">
+              <span class="mark" aria-hidden="true"></span>
+              <span>MaTchop</span>
+            </div>
+            <p style="margin: 0 0 8px">
+              MaTchop – Lebensmittelverschwendung an der Wurzel bekämpfen.
+            </p>
+            <div class="social" aria-label="Social Media">
+              <a
+                class="iconbtn"
+                href="https://www.instagram.com/matchop___/"
+                aria-label="Instagram (Platzhalter)"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="M12 16.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="M17.6 6.6h.01"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </a>
+              <a
+                class="iconbtn"
+                href="https://www.linkedin.com/company/matchop/posts/?feedView=all"
+                aria-label="LinkedIn (Platzhalter)"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6.6 10.2V18"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M6.6 6.6h.01"
+                    stroke="currentColor"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M10.6 18v-4.3c0-1.8 1-3.1 2.7-3.1s2.5 1.3 2.5 3.1V18"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M18.2 18v-4.6c0-2.7-1.5-4.3-4-4.3-1.4 0-2.6.6-3.2 1.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </a>
+              <a
+                class="iconbtn"
+                href="#"
+                aria-label="X / Twitter (Platzhalter)"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 18L18 6"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M7.5 6H18v10.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <b style="display: block; margin-bottom: 10px">Links</b>
+            <div class="footer-links">
+              <a href="datenschutz.html" data-action="legal"
+                >Datenschutz (DSGVO-konform)</a
+              >
+              <a href="./impressum.html" data-action="legal">Impressum</a>
+            </div>
+            <div class="divider"></div>
+            <p style="font-size: 13px; margin: 0; color: var(--muted)">
+              © <span id="year">2026</span> MaTchop
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <section
+      id="cookie-consent"
+      class="cookie-consent hidden"
+      aria-label="Cookie Hinweis"
+    >
+      <div
+        class="cookie-card"
+        role="dialog"
+        aria-modal="false"
+        aria-live="polite"
+      >
+        <div class="cookie-text">
+          <h3 class="cookie-title">Cookies & Datenschutz</h3>
+          <p class="cookie-desc">
+            Wir verwenden Cookies, um die App-Experience zu verbessern.
+            Notwendige Cookies sind immer aktiv. Du kannst optionale Cookies
+            jederzeit in den Einstellungen anpassen.
+          </p>
+          <p class="cookie-links">
+            <a href="./datenschutz.html" data-action="legal">Datenschutz</a> ·
+            <a href="./impressum.html" data-action="legal">Impressum</a>
+          </p>
+        </div>
+
+        <div class="cookie-actions">
+          <button
+            id="cookie-settings"
+            class="btn cookie-btn ghost"
+            type="button"
+          >
+            Einstellungen
+          </button>
+          <button
+            id="cookie-accept"
+            class="btn primary cookie-btn"
+            type="button"
+          >
+            Alle akzeptieren
           </button>
         </div>
       </div>
-    </div>
-  </div>
-</div>
 
-
-  <!-- Header / Navigation -->
-  <header class="bg-gray-900 bg-opacity-90 backdrop-blur-md fixed w-full z-50 transition-all duration-300">
-    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-      <a href="#" class="text-white text-2xl font-bold tracking-tight">Ma Tchop</a>
-      <nav class="hidden md:flex space-x-8">
-        <a href="#mission" class="text-white text-sm hover:text-primary-green transition">Mission</a>
-        <a href="#features" class="text-white text-sm hover:text-primary-green transition">Funktionen</a>
-        <a href="#newsletter" class="text-white text-sm hover:text-primary-green transition">Tester*in werden</a>
-      </nav>
-      <button class="md:hidden text-white focus:outline-none" id="menu-toggle">
-        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-    <div id="mobile-menu" class="hidden md:hidden bg-gray-900 bg-opacity-95 w-full absolute top-full left-0 py-4">
-      <nav class="flex flex-col items-center space-y-4">
-        <a href="#mission" class="text-white text-sm hover:text-primary-green transition">Mission</a>
-        <a href="#features" class="text-white text-sm hover:text-primary-green transition">Funktionen</a>
-        <!-- <a
-              href="#testimonials"
-              class="text-white text-sm hover:text-primary-green transition"
-              >Erfahrungsberichte</a
-            > -->
-        <a href="#newsletter" class="text-white text-sm hover:text-primary-green transition">Tester*in werden</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <img src="assets/img/h5.jpg" alt="Hero Background" class="hero-bg">
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content-container">
-      <div class="hero-content">
-        <h1 class="hero-title">
-          Revolutioniere deinen Einkauf mit Ma Tchop
-        </h1>
-        <p class="hero-subtitle">
-          Dein KI-gestützter Begleiter für nachhaltiges Einkaufen, gesunde Ernährung und CO₂-Reduktion.
-        </p>
-      </div>
-    </div>
-    <div class="scroll-indicator">
-      <a href="#transition" class="scroll-button"
-        onclick="event.preventDefault(); var nachhaltigkeit = document.querySelector('#mission'); window.scrollTo({ top: nachhaltigkeit.offsetTop - 100, behavior: 'smooth' });">
-        <svg class="scroll-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-        </svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- Transition Section -->
-  <div id="transition" class="relative bg-gradient-to-b from-black to-green-900 py-8 overflow-hidden">
-    <!-- Wave Divider -->
-    <svg class="absolute top-0 w-full h-12 text-black" preserveAspectRatio="none" viewBox="0 0 1440 54">
-      <path fill="currentColor"
-        d="M0,22L48,26.7C96,31,192,40,288,42.3C384,44,480,40,576,33.3C672,27,768,18,864,13.3C960,9,1056,9,1152,14.7C1248,20,1344,31,1392,36.7L1440,42L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
-      </path>
-    </svg>
-    <!-- Optional Decorative Element -->
-    <div class="container mx-auto px-4 text-center">
-      <div class="flex justify-center items-center space-x-4">
-        <i class="fas fa-leaf text-green-400 text-2xl animate-pulse"></i>
-
-        <i class="fas fa-leaf text-green-400 text-2xl animate-pulse"></i>
-      </div>
-    </div>
-    <!-- Bottom Wave Divider -->
-    <svg class="absolute bottom-0 w-full h-12 text-green-900" preserveAspectRatio="none" viewBox="0 0 1440 54">
-      <path fill="currentColor"
-        d="M0,22L48,26.7C96,31,192,40,288,42.3C384,44,480,40,576,33.3C672,27,768,18,864,13.3C960,9,1056,9,1152,14.7C1248,20,1344,31,1392,36.7L1440,42L1440,54L1392,54C1344,54,1248,54,1152,54C1056,54,960,54,864,54C768,54,672,54,576,54C480,54,384,54,288,54C192,54,96,54,48,54L0,54Z">
-      </path>
-    </svg>
-  </div>
-
-  <section id="mission">
-    <div class="container">
-      <!-- Heading and Subheading -->
-      <div class="heading">
-        <h2>Unsere Mission: Die Nachhaltigkeit neu definieren</h2>
-        <p>
-          Ma Tchop setzt künstliche Intelligenz ein, um Lebensmittelverschwendung
-          zu reduzieren, regionale Produkte zu fördern und Ihren CO₂-Fußabdruck
-          zu minimieren.
-        </p>
-      </div>
-
-      <!-- Seedling Image and Icons -->
-      <div class="concepts">
-        <div class="concept-grid">
-          <div class="concept">
-            <i class="fas fa-leaf"></i>
-            <h3>Weniger Verschwendung</h3>
-            <p>AI-gestützte Lösungen, um Lebensmittelverschwendung zu minimieren.</p>
+      <!-- Settings Modal -->
+      <div
+        id="cookie-settings-modal"
+        class="cookie-modal hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Cookie Einstellungen"
+      >
+        <div class="cookie-modal-card">
+          <div class="cookie-modal-header">
+            <h4>Cookie Einstellungen</h4>
+            <p>Wähle, welche Cookies du erlauben möchtest.</p>
           </div>
-          <div class="concept">
-            <i class="fas fa-carrot"></i>
-            <h3>Regionale Produkte</h3>
-            <p>Unterstütze deine regionale Landwirte und Produzenten.</p>
+
+          <div class="cookie-options">
+            <label class="cookie-option">
+              <input type="checkbox" checked disabled />
+              <span>
+                <b>Notwendig</b><br />
+                <small>Erforderlich für Grundfunktionen der Website.</small>
+              </span>
+            </label>
+
+            <label class="cookie-option">
+              <input id="analytics-cookies" type="checkbox" />
+              <span>
+                <b>Analytics</b><br />
+                <small
+                  >Hilft uns zu verstehen, was gut funktioniert (z. B.
+                  Reichweite).</small
+                >
+              </span>
+            </label>
+
+            <label class="cookie-option">
+              <input id="marketing-cookies" type="checkbox" />
+              <span>
+                <b>Marketing</b><br />
+                <small>Für personalisierte Inhalte und Kampagnen.</small>
+              </span>
+            </label>
           </div>
-          <div class="concept">
-            <i class="fas fa-cloud"></i>
-            <h3>Geringere Emissionen</h3>
-            <p>Tracken und reduziere deinen CO₂-Fußabdruck.</p>
+
+          <div class="cookie-modal-actions">
+            <button id="cookie-save" class="btn primary" type="button">
+              Speichern
+            </button>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Carbon Emissions Graph -->
-      <div class="chart-container">
-        <canvas id="emissions-chart"></canvas>
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- Transition Section -->
-  <div id="transition" class="absolute bottom-0 left-0 w-full from-black to-gray-100 py-8 overflow-hidden">
-    <!-- Wave Divider -->
-    <svg class="absolute top-0 w-full h-12 text-black" preserveAspectRatio="none" viewBox="0 0 1440 54">
-      <path fill="currentColor"
-        d="M0,22L48,26.7C96,31,192,40,288,42.3C384,44,480,40,576,33.3C672,27,768,18,864,13.3C960,9,1056,9,1152,14.7C1248,20,1344,31,1392,36.7L1440,42L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
-      </path>
-    </svg>
-    <!-- Optional Decorative Element -->
-    <div class="container mx-auto px-4 text-center">
-      <div class="flex justify-center items-center space-x-4">
-        <i class="fas fa-leaf text-green-400 text-2xl animate-pulse"></i>
-
-        <i class="fas fa-leaf text-green-400 text-2xl animate-pulse"></i>
-      </div>
-    </div>
-    <!-- Bottom Wave Divider -->
-    <svg class="absolute bottom-0 w-full h-12 text-gray-100" preserveAspectRatio="none" viewBox="0 0 1440 54">
-      <path fill="currentColor"
-        d="M0,22L48,26.7C96,31,192,40,288,42.3C384,44,480,40,576,33.3C672,27,768,18,864,13.3C960,9,1056,9,1152,14.7C1248,20,1344,31,1392,36.7L1440,42L1440,54L1392,54C1344,54,1248,54,1152,54C1056,54,960,54,864,54C768,54,672,54,576,54C480,54,384,54,288,54C192,54,96,54,48,54L0,54Z">
-      </path>
-    </svg>
-  </div>
-  </section>
-
-  <section id="features-v1">
-    <h2 class="features-v1-h2-text">Features</h2>
-    <div class="features-v1-container">
-      <div class="feature-v1">
-        <h3>360° AI-Bestandsmanager</h3>
-        <p>Verabschiede dich von abgelaufenen Lebensmitteln. Ma Tchop überwacht deine Vorräte automatisch.</p>
-      </div>
-      <div class="feature-v1">
-        <h3>Automatisches Bestellen</h3>
-        <p>KI erkennt knappe Produkte und bestellt mit einem Klick über lokale Lieferdienste.</p>
-      </div>
-      <div class="feature-v1">
-        <h3>Persönliche Ernährungsanalyse</h3>
-        <p>Ma Tchop schlägt Rezepte passend zu deinen Zielen und Vorräten vor.</p>
-      </div>
-      <div class="feature-v1">
-        <h3>CO₂-Footprint-Tracking</h3>
-        <p>Jeder Einkauf wird auf Klima-Impact geprüft, um CO₂ zu sparen.</p>
-      </div>
-      <div class="feature-v1">
-        <h3>Spenden- & Sharing-Funktion</h3>
-        <p>Teile überschüssige Lebensmittel mit Foodbanks oder Nachbarn.</p>
-      </div>
-      <div class="feature-v1">
-        <h3>Regionale Bauern-Marktplatz</h3>
-        <p>Kaufe frische Produkte direkt vom Hof in deiner Nähe.</p>
-      </div>
-      <div class="feature-v1">
-        <h3>Gamification & Community</h3>
-        <p>Erfülle Challenges, sammle Punkte und tausche dich aus.</p>
-      </div>
-  </section>
-
-  <section id="partners">
-    <h2>Unsere Partner</h2>
-    <div class="partners-container">
-      <img src="assets/img/go.png" alt="Partners">
-    </div>
-  </section>
-
-
-  <!-- Newsletter Section -->
-  <section id="newsletter" class="py-16 bg-white">
-    <div class="container mx-auto px-4 text-center">
-      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
-        Teste Ma Tchop: Dein AI-Agent live
-      </h2>
-      <p class="text-lg sm:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-        Melde dich an, um als Erste*r unseren Prototypen mit KI-gestütztem
-        Ernährungs- und CO₂-Tracking zu erleben!
-      </p>
-      <form id="newsletter-form"
-        class="newsletter-form flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4"
-        action="https://formspree.io/f/xpwrwrbk" method="POST" novalidate>
-        <input type="text" name="name" placeholder="Dein Name" required
-          class="px-4 py-3 rounded-full text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-green" />
-        <input type="email" name="email" placeholder="Deine E-Mail-Adresse" required
-          class="px-4 py-3 rounded-full text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-green" />
-        <button type="submit"
-          class="bg-primary-green text-white px-8 py-3 rounded-full font-semibold hover:bg-green-700 transition transform hover:scale-105">
-          Jetzt anmelden
-        </button>
-      </form>
-      <div id="thank-you" class="thank-you hidden mt-4">
-        <p class="text-gray-900 text-lg">
-          Danke fürs Eintragen! 🎉 Wir melden uns in Kürze bei dir.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-gray-900 text-white py-12">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
-        <div>
-          <h4 class="text-lg font-semibold mb-4">Links</h4>
-          <ul class="space-y-2">
-            <li>
-              <a href="#mission" class="text-gray-300 hover:text-primary-green transition">Mission</a>
-            </li>
-            <li>
-              <a href="#features" class="text-gray-300 hover:text-primary-green transition">Funktionen</a>
-            </li>
-            <li>
-              <a href="#demo" class="text-gray-300 hover:text-primary-green transition">Demo</a>
-            </li>
-            <li>
-              <a href="#newsletter" class="text-gray-300 hover:text-primary-green transition">Kontakt</a>
-            </li>
-          </ul>
+    <!-- Modals Waitlist -User  -->
+    <div
+      id="waitlist-modal"
+      class="form-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Warteliste – App Download"
+    >
+      <div class="form-modal-overlay" data-close="waitlist-modal"></div>
+      <div class="form-modal-card" role="document">
+        <div class="form-modal-header">
+          <div>
+            <h3>Warteliste: MaTchop App</h3>
+            <p>
+              Trag dich ein – wir informieren dich, sobald der Download
+              verfügbar ist.
+            </p>
+          </div>
+          <button
+            class="form-modal-close"
+            type="button"
+            aria-label="Schließen"
+            data-close="waitlist-modal"
+          >
+            ✕
+          </button>
         </div>
-        <div>
-          <h4 class="text-lg font-semibold mb-4">Kontakt & Social</h4>
-          <ul class="space-y-2">
-            <li>
-              <a href="mailto:info@ma-tchop.com"
-                class="text-gray-300 hover:text-primary-green transition">info@ma-tchop.com</a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/matchop___/?igsh=eHdkbWJneGxmNXph&utm_source=qr" target="_blank"
-                class="text-gray-300 hover:text-primary-green transition">Instagram</a>
-            </li>
-            <li>
-              <a href="#" target="_blank" class="text-gray-300 hover:text-primary-green transition">LinkedIn</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-lg font-semibold mb-4">Rechtliches</h4>
-          <ul class="space-y-2">
-            <li>
-              <a href="impressum.html" class="text-gray-300 hover:text-primary-green transition">Impressum</a>
-            </li>
-            <li>
-              <a href="datenschutz.html" class="text-gray-300 hover:text-primary-green transition">Datenschutz</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="mt-8 text-center text-gray-300">
-        &copy; 2025 Ma Tchop. Alle Rechte vorbehalten.
+
+        <form
+          id="waitlist-form"
+          class="form"
+          action="https://formspree.io/f/xpwrwrbk"
+          method="POST"
+          novalidate
+        >
+          <input type="hidden" name="formType" value="waitlist" />
+          <input type="hidden" name="_subject" value="MaTchop – Warteliste" />
+
+          <div class="form-row">
+            <label class="form-field">
+              <span>Name</span>
+              <input
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Dein Name"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="form-field">
+              <span>E-Mail</span>
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@beispiel.de"
+                required
+              />
+            </label>
+          </div>
+
+          <label class="form-consent">
+            <input name="consent" type="checkbox" required />
+            <span>
+              Ich stimme zu, dass meine Daten zur Kontaktaufnahme für die
+              Warteliste verarbeitet werden. (<a href="./datenschutz.html"
+                >Datenschutz</a
+              >)
+            </span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Zur Warteliste</button>
+            <button class="btn" type="button" data-close="waitlist-modal">
+              Abbrechen
+            </button>
+          </div>
+
+          <p class="form-note" id="waitlist-note" aria-live="polite"></p>
+        </form>
       </div>
     </div>
-  </footer>
 
-</body>
+    <!-- Contact Modal -->
+    <div
+      id="contact-modal"
+      class="form-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Kontakt aufnehmen"
+    >
+      <div class="form-modal-overlay" data-close="contact-modal"></div>
+      <div class="form-modal-card" role="document">
+        <div class="form-modal-header">
+          <div>
+            <h3>Kontakt aufnehmen</h3>
+            <p>Schreib uns kurz – wir melden uns schnellstmöglich zurück.</p>
+          </div>
+          <button
+            class="form-modal-close"
+            type="button"
+            aria-label="Schließen"
+            data-close="contact-modal"
+          >
+            ✕
+          </button>
+        </div>
 
+        <form
+          id="contact-form"
+          class="form"
+          action="https://formspree.io/f/xpwrwrbk"
+          method="POST"
+          novalidate
+        >
+          <input type="hidden" name="formType" value="contact" />
+          <input type="hidden" name="_subject" value="MaTchop – Kontakt" />
+
+          <div class="form-row form-row-2">
+            <label class="form-field">
+              <span>Name</span>
+              <input
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Dein Name"
+                required
+              />
+            </label>
+            <label class="form-field">
+              <span>E-Mail</span>
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@beispiel.de"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="form-field">
+              <span>Nachricht</span>
+              <textarea
+                name="message"
+                rows="5"
+                placeholder="Worum geht’s?"
+                required
+              ></textarea>
+            </label>
+          </div>
+
+          <label class="form-consent">
+            <input name="consent" type="checkbox" required />
+            <span>
+              Ich stimme zu, dass meine Daten zur Kontaktaufnahme verarbeitet
+              werden. (<a href="./datenschutz.html">Datenschutz</a>)
+            </span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Senden</button>
+            <button class="btn" type="button" data-close="contact-modal">
+              Abbrechen
+            </button>
+          </div>
+
+          <p class="form-note" id="contact-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- partner modal -->
+    <div
+      id="partner-modal"
+      class="form-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Partner werden"
+    >
+      <div class="form-modal-overlay" data-close="partner-modal"></div>
+      <div class="form-modal-card" role="document">
+        <div class="form-modal-header">
+          <div>
+            <h3>Partner werden</h3>
+            <p>
+              Teilen Sie Ihre Kontaktdaten – wir melden uns mit den nächsten
+              Schritten.
+            </p>
+          </div>
+          <button
+            class="form-modal-close"
+            type="button"
+            aria-label="Schließen"
+            data-close="partner-modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form
+          id="partner-form"
+          class="form"
+          action="https://formspree.io/f/xpwrwrbk"
+          method="POST"
+          novalidate
+        >
+          <input type="hidden" name="formType" value="partner" />
+          <input
+            type="hidden"
+            name="_subject"
+            value="MaTchop – Partner Anfrage"
+          />
+
+          <div class="form-row">
+            <label class="form-field">
+              <span>Unternehmen</span>
+              <input
+                name="company"
+                type="text"
+                autocomplete="organization"
+                placeholder="Firmenname"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row form-row-2">
+            <label class="form-field">
+              <span>Telefon</span>
+              <input
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+49 …"
+                required
+              />
+            </label>
+            <label class="form-field">
+              <span>E-Mail</span>
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="kontakt@firma.de"
+                required
+              />
+            </label>
+          </div>
+
+          <label class="form-consent">
+            <input name="consent" type="checkbox" required />
+            <span>
+              Ich stimme zu, dass meine Daten zur Kontaktaufnahme verarbeitet
+              werden. (<a href="./datenschutz.html">Datenschutz</a>)
+            </span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Anfrage senden</button>
+            <button class="btn" type="button" data-close="partner-modal">
+              Abbrechen
+            </button>
+          </div>
+
+          <p class="form-note" id="partner-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="./assets/js/main.js" defer></script>
+    <script src="/assets/js/cookies.js" defer></script>
+  </body>
 </html>
